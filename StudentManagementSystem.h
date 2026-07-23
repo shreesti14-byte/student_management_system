@@ -23,6 +23,7 @@ private:
     bool isStudentIdExists(const std::string& id) const;
     bool isRollNumberExists(int roll) const;
     Student inputStudentDetails(std::string prefilledId = "");
+    void displayWelcomeScreen();
 
 public:
     explicit StudentManagementSystem(std::string dataFile = "students_database.txt");

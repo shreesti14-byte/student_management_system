@@ -73,7 +73,8 @@ void StudentManagementSystem::addStudent() {
     studentList.insertTail(newStudent);
     studentBST.insert(newStudent);
 
-    std::cout << "\n [✓] Student Record successfully added!\n";
+    std::cout << "\n Welcome " << newStudent.getName() << " to the Student Management System!\n";
+    std::cout << "     Student record (ID: " << newStudent.getStudentId() << ") has been successfully registered!\n\n";
     std::cout << newStudent << "\n";
 }
 
@@ -89,7 +90,7 @@ void StudentManagementSystem::searchStudentById() {
     // Fast search via BST
     Student* s = studentBST.search(id);
     if (s != nullptr) {
-        std::cout << "\n [✓] Record Found (via Binary Search Tree):\n";
+        std::cout << "\n Record Found (via Binary Search Tree):\n";
         s->display();
     } else {
         std::cout << " [!] Student with ID '" << id << "' was not found in the system.\n";
@@ -104,7 +105,7 @@ void StudentManagementSystem::searchStudentByName() {
     if (results.empty()) {
         std::cout << " [!] No students found matching query '" << query << "'.\n";
     } else {
-        std::cout << "\n [✓] Found " << results.size() << " matching record(s):\n";
+        std::cout << "\n Found " << results.size() << " matching record(s):\n";
         for (const auto& s : results) {
             std::cout << s << "\n";
         }
@@ -176,7 +177,7 @@ void StudentManagementSystem::updateStudent() {
     action.updatedStudentState = *existing;
     undoStack.push(action);
 
-    std::cout << "\n [✓] Student Record successfully updated!\n";
+    std::cout << "\n Student Record successfully updated!\n";
 }
 
 void StudentManagementSystem::deleteStudent() {
@@ -193,7 +194,7 @@ void StudentManagementSystem::deleteStudent() {
         action.previousStudentState = removed;
         undoStack.push(action);
 
-        std::cout << "\n [✓] Student record '" << id << "' (" << removed.getName() << ") has been deleted.\n";
+        std::cout << "\n Student record '" << id << "' (" << removed.getName() << ") has been deleted.\n";
         std::cout << " (Tip: You can use the 'Undo Last Action' option from the main menu to restore this record).\n";
     } else {
         std::cout << " [!] Student record with ID '" << id << "' not found.\n";
@@ -203,14 +204,14 @@ void StudentManagementSystem::deleteStudent() {
 void StudentManagementSystem::sortByName() {
     Utils::printHeader("SORT STUDENTS BY NAME (Manual Merge Sort - O(N log N))");
     studentList.sortByName();
-    std::cout << " [✓] Student list sorted alphabetically by Name.\n";
+    std::cout << " Student list sorted alphabetically by Name.\n";
     studentList.displayAll();
 }
 
 void StudentManagementSystem::sortByPercentage() {
     Utils::printHeader("SORT STUDENTS BY PERCENTAGE (Manual Merge Sort - O(N log N))");
     studentList.sortByPercentage();
-    std::cout << " [✓] Student list sorted in descending order of Percentage.\n";
+    std::cout << " Student list sorted in descending order of Percentage.\n";
     studentList.displayAll();
 }
 
@@ -218,7 +219,7 @@ void StudentManagementSystem::displayTopper() {
     Utils::printHeader("DISPLAY ACADEMIC TOPPER");
     Student* topper = studentList.getTopper();
     if (topper != nullptr) {
-        std::cout << " [🏆] ACADEMIC TOPPER RECORD:\n";
+        std::cout << " ACADEMIC TOPPER RECORD:\n";
         topper->display();
     } else {
         std::cout << " [!] No student records available.\n";
@@ -245,7 +246,7 @@ void StudentManagementSystem::admissionQueueMenu() {
             std::cout << "\n--- Enqueue New Admission Applicant ---\n";
             Student applicant = inputStudentDetails();
             admissionQueue.enqueue(applicant);
-            std::cout << " [✓] Applicant '" << applicant.getName() << "' added to Admission Queue!\n";
+            std::cout << "\n Welcome applicant " << applicant.getName() << "! Your application has been added to the Admission Queue.\n";
         } else if (choice == 2) {
             if (admissionQueue.isEmpty()) {
                 std::cout << " [!] Admission Queue is empty.\n";
@@ -257,8 +258,8 @@ void StudentManagementSystem::admissionQueueMenu() {
                 studentList.insertTail(admitted);
                 studentBST.insert(admitted);
 
-                std::cout << " [✓] Application Processed! Student '" << admitted.getName()
-                          << "' (ID: " << admitted.getStudentId() << ") has been formally admitted into active records!\n";
+                std::cout << "\n Welcome to the Student Management System, " << admitted.getName() << "!\n";
+                std::cout << "     Student (ID: " << admitted.getStudentId() << ") has been formally admitted into active records!\n";
             }
         } else if (choice == 3) {
             admissionQueue.displayQueue();
@@ -285,7 +286,7 @@ void StudentManagementSystem::undoLastAction() {
         studentList.insertTail(action.previousStudentState);
         studentBST.insert(action.previousStudentState);
 
-        std::cout << " [✓] UNDO SUCCESSFUL: Restored deleted student record:\n";
+        std::cout << " UNDO SUCCESSFUL: Restored deleted student record:\n";
         std::cout << action.previousStudentState << "\n";
     } else if (action.type == UndoActionType::ACTION_UPDATE) {
         // Revert update to previous state
@@ -299,7 +300,7 @@ void StudentManagementSystem::undoLastAction() {
             *currList = action.previousStudentState;
         }
 
-        std::cout << " [✓] UNDO SUCCESSFUL: Reverted student record update to previous state:\n";
+        std::cout << " UNDO SUCCESSFUL: Reverted student record update to previous state:\n";
         std::cout << action.previousStudentState << "\n";
     }
 }
@@ -317,7 +318,7 @@ void StudentManagementSystem::saveDataToFile() {
     }
 
     outFile.close();
-    std::cout << " [✓] Successfully saved " << all.size() << " student records to '" << filename << "'.\n";
+    std::cout << " Successfully saved " << all.size() << " student records to '" << filename << "'.\n";
 }
 
 void StudentManagementSystem::loadDataFromFile() {
@@ -364,7 +365,20 @@ void StudentManagementSystem::displayComplexityAnalysis() {
     std::cout << " Auxiliary Space Complexity: O(N) for Linked List & BST nodes, O(1) extra for iterative operations.\n";
 }
 
+void StudentManagementSystem::displayWelcomeScreen() {
+    Utils::clearScreen();
+    std::cout << "\n";
+    std::cout << "================================================================================\n";
+    std::cout << "             WELCOME TO THE STUDENT MANAGEMENT SYSTEM                          \n";
+    std::cout << "================================================================================\n";
+    std::cout << "  Greetings Admin & Management Team!\n";
+    std::cout << "  Welcome to our portal for managing student records, admissions, and analytics.\n";
+    std::cout << "================================================================================\n";
+    Utils::pauseConsole();
+}
+
 void StudentManagementSystem::run() {
+    displayWelcomeScreen();
     while (true) {
         Utils::clearScreen();
         std::cout << "================================================================================\n";
@@ -396,7 +410,7 @@ void StudentManagementSystem::run() {
             case 11: admissionQueueMenu(); continue;
             case 12: undoLastAction(); break;
             case 13: saveDataToFile(); break;
-            case 14: loadDataFromFile(); std::cout << " [✓] Reloaded student records from database file.\n"; break;
+            case 14: loadDataFromFile(); std::cout << " Reloaded student records from database file.\n"; break;
             case 15: displayComplexityAnalysis(); break;
             case 16:
                 saveDataToFile();
