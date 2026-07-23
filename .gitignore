@@ -1,0 +1,11 @@
+# Executables and build outputs
+*.exe
+*.o
+*.obj
+*.out
+.vs/
+.vscode/
+*.user
+
+# Database file (uncomment if you don't want to track student data)
+# students_database.txt
